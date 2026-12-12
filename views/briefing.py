@@ -11,6 +11,8 @@ if pg == getPages()[i]:
         st.badge("Briefing bereits abgeschlossen",color="gray")
     else:
         st.badge("Briefing offen",color="green")
+    st.progress(value=10*st.session_state.stage,text="Fortschritt")
+
     st.audio(data="media/Briefing_Audio.mp3")
 
     col1, col2, col3 = st.columns([1,3,1])
@@ -22,10 +24,10 @@ if pg == getPages()[i]:
                 pg.run()
     with col2:
         with st.expander("Karte", icon=":material/map:",expanded=True):
-            progess = st.progress(value=10*st.session_state.stage,text="Fortschritt")
             if st.session_state.stage >= 9:
                 st.image(image="media/campus_golm_8.svg")
-            st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
+            else:
+                st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
     with col3:
         with st.container(horizontal_alignment="right"):
             if st.button("weiter"):
