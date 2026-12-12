@@ -22,6 +22,7 @@ if pg == getPages()[i]:
                 pg.run()
     with col2:
         with st.expander("Karte", icon=":material/map:",expanded=True):
+            progess = st.progress(value=10*st.session_state.stage,text="Fortschritt")
             if st.session_state.stage >= 9:
                 st.image(image="media/campus_golm_8.svg")
             st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
