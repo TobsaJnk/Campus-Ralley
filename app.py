@@ -1,7 +1,10 @@
 import streamlit as st
 from pages import getPages
 
-PASSWORD_HASH = hash(st.secrets["password"])
+try:
+    PASSWORD_HASH = hash(st.secrets["password"])
+except:
+    PASSWORD_HASH = hash("Test123")
 
 if "authenticated" not in st.session_state:
     st.session_state.authenticated = False
@@ -25,7 +28,7 @@ pg = st.navigation(pages=pages,position="hidden")
 if pg ==  pages[0]:
     st.write("# Campus Ralley")
     st.caption("Informatik")
-
+    st.session_state.stage = 0
     st.write("### Hinweis")
     st.write("""
     Jede Station enthält einen Hinweis, der ausschließlich vor Ort gefunden, beobachtet, abgelesen oder mit der konkreten Gebäudeumgebung kombiniert werden kann. Die App prüft die Lösung und gibt erst dann die nächste Station frei.
