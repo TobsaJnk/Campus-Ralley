@@ -1,7 +1,7 @@
 import streamlit as st
 from pages import getPages
 
-PASSWORD_HASH = -1496621818711036280
+PASSWORD_HASH = 7355801262411493020
 
 if "authenticated" not in st.session_state:
     st.session_state.authenticated = False
