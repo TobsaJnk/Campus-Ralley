@@ -1,4 +1,5 @@
 import streamlit as st
+from streamlit_dnd import apply_move, dnd
 from pages import getPages 
 
 i = 2
@@ -6,12 +7,78 @@ i = 2
 pg = st.navigation(pages=getPages(),position="hidden")
 
 if pg == getPages()[i]:
+    #Hier sind die Inhalte der Station 1
     st.write("# Station 1")
+    #Hier wird fest gelegt, ob die Stationen abgeschlossen sind oder noch offen sind.
     if i <= st.session_state.stage:
         st.badge(f"Station {i-1} bereits abgeschlossen",color="gray")
     else:
         st.badge(f"Station {i-1} offen",color="green")
+    #Fortschrittsbalken 
     st.progress(value=10*st.session_state.stage,text="Fortschritt")
+    st.divider()
+
+    #Hier entstehen die Inhalte für die Station 1
+    st.write("""
+    Der Waschbär hat als Code für den Safe in dem er die Informationen über J4-Ger versteckt, die **ISBN** eines Buches gewählt. 
+    Wir müssen diese Informationen finden, um J4-Ger zuvorzukommen.
+
+    Das Buch mit der ISBN hatte ich selbst auch schon benutzt, aber ich konnte mir diese 13 Ziffern nicht merken. Wir müssen für die Datenbank abfrage die Infromationen in die richtige Reihenfolge bringen.
+    Ich weiß noch, dass es sich um ein **Didaktik** Buch von **Schwill**, des Verlages **Spektrum, Akademischer Verlag** handelte. Es müsste im Jahr **2011** oder **2010**
+    erschienen sein. Seid schnell, wir müssen den Waschbäre retten und die Informationen gegen J4-Ger beschaffen.
+    """)
+
+    st.write("### Wähle die richtigen Informationen aus:")
+
+    selections = {
+        1:["Titel","Jahr","ISBN"],#Optionen für die erste Lücke
+        2:["Zeitschrift","Buch","Online-Artikel","Interview"],#Zweite Lücke
+        3:["Schwill","Schubert","Göthe","Schiller"],#Dritte Lücke
+        4:["Spektrum","Cornelsen","Springer, Akademischer Verlag, Springer"],#Vierte Lücke
+        5:["2001","2010","1996","2011","2021"]#Fünfte und Sechste Lücke
+    }
+
+    texts = {
+        1:"GESUCHTE_INFORMATION",
+        2:"VON",
+        3:"KRITERIEN Autor =",
+        4:"UND Verlag =",
+        5:"",#Duo Selection 
+        6:"UND Titel ÄHNLICH "
+    }
+
+    st.session_state.solutions = []
+
+    with st.container(border=True):
+        for i in range(6):
+            if i < 4:
+                col1,col2 = st.columns([1,2],vertical_alignment="bottom")
+                with col1:
+                    st.markdown(texts[i+1],text_alignment="right")
+                with col2:
+                    st.selectbox(label=texts[i+1],options=selections[i+1],index=None,placeholder="Auswählen",key=f"Selectbox_{i}",label_visibility="hidden")
+            elif i == 4:
+                col1,col2,col3,col4,col5 = st.columns([1,2,1,2,0.25],vertical_alignment="bottom")
+                with col1:
+                    st.markdown("UND ( Jahr =")
+                with col2:
+                    st.selectbox(label="Jahr1",options=selections[i+1],label_visibility="hidden",index=None,placeholder="Auswählen")
+                with col3:
+                    st.markdown("ODER",text_alignment="center")
+                with col4:
+                    st.selectbox(label="Jahr2",options=selections[i+1],label_visibility="hidden",index=None,placeholder="Auswählen")
+                with col5:
+                    st.markdown(")")
+            else:
+                col1,col2 = st.columns([1,2],vertical_alignment="bottom")
+                with col1:
+                    st.markdown(texts[i+1],text_alignment="right")
+                with col2:
+                    st.text_input(label=texts[i+1],label_visibility="hidden",placeholder="Schreiben")
+
+    st.divider()
+
+    #Zurück und Weiterknopf mit Karte
     col1, col2, col3 = st.columns([1,3,1])
 
     with col1:
@@ -20,7 +87,7 @@ if pg == getPages()[i]:
                 st.switch_page(getPages()[i-1])
                 pg.run()
     with col2:
-        with st.expander("Karte", icon=":material/map:",expanded=True):
+        with st.expander("Karte", icon=":material/map:",expanded=False):
             if st.session_state.stage >= 9:
                 st.image(image="media/campus_golm_8.svg")
             else:
