@@ -17,7 +17,15 @@ if pg == getPages()[i]:
     st.progress(value=10*st.session_state.stage,text="Fortschritt")
     st.divider()
 
+    #Karte der Stationen (bleibt immer auf dem aktuellsten Stand)
+    with st.expander("Karte", icon=":material/map:",expanded=False):
+        if st.session_state.stage >= 9:
+            st.image(image="media/campus_golm_8.svg")
+        else:
+            st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
+
     #Hier entstehen die Inhalte für die Station 1
+    st.image(image="media/UniBibGolm.jpg",use_container_width=True,caption="Bibliothek des Campus Golm")
     st.write("""
     Der Waschbär hat als Code für den Safe in dem er die Informationen über J4-Ger versteckt, die **ISBN** eines Buches gewählt. 
     Wir müssen diese Informationen finden, um J4-Ger zuvorzukommen.
@@ -137,7 +145,7 @@ if pg == getPages()[i]:
 
     #Zurück und Weiterknopf mit Karte
     i = 2
-    col1, col2, col3 = st.columns([1,3,1])
+    col1, col2 = st.columns([1,3])
 
     with col1:
         with st.container(horizontal_alignment="left"):
@@ -145,14 +153,8 @@ if pg == getPages()[i]:
                 st.switch_page(getPages()[i-1])
                 pg.run()
     with col2:
-        with st.expander("Karte", icon=":material/map:",expanded=False):
-            if st.session_state.stage >= 9:
-                st.image(image="media/campus_golm_8.svg")
-            else:
-                st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
-    with col3:
         with st.container(horizontal_alignment="right"):
-            if st.button("weiter"):
+            if st.button("weiter",use_container_width=True):
                 if st.session_state.stage == i-1:
                     st.session_state.stage += 1
                 st.switch_page(page=getPages()[i+1])
