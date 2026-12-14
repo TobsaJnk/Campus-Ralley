@@ -23,18 +23,27 @@ if pg == getPages()[i]:
     Der Waschbär hat als Code für den Safe in dem er die Informationen über J4-Ger versteckt, die **ISBN** eines Buches gewählt. 
     Wir müssen diese Informationen finden, um J4-Ger zuvorzukommen.
 
-    Das Buch mit der ISBN hatte ich selbst auch schon benutzt, aber ich konnte mir diese 13 Ziffern nicht merken. Wir müssen für die Datenbank abfrage die Infromationen in die richtige Reihenfolge bringen.
+    Das Buch mit der ISBN hatte ich selbst auch schon benutzt, aber ich konnte mir diese 13 Ziffern nicht merken. Wir müssen das Buch finden! Du musst für die Datenbankabfrage die Infromationen in die richtig einfügen.
     Ich weiß noch, dass es sich um ein **Didaktik** Buch von **Schwill**, des Verlages **Spektrum, Akademischer Verlag** handelte. Es müsste im Jahr **2011** oder **2010**
     erschienen sein. Seid schnell, wir müssen den Waschbäre retten und die Informationen gegen J4-Ger beschaffen.
     """)
 
     st.write("### Wähle die richtigen Informationen aus:")
 
+    def checksolutions():
+        return (st.session_state.Selectbox_0 == "Ort"
+                 and st.session_state.Selectbox_1 == "Buch" 
+                 and st.session_state.Selectbox_2 == "Schwill" 
+                 and st.session_state.Selectbox_3 == "Springer, Akademischer Verlag"
+                 and st.session_state.Selectbox_4 == "2010"
+                 and st.session_state.Selectbox_5 == "2011"
+                 and st.session_state.Textbox_1 == "Didaktik")
+
     selections = {
-        1:["Titel","Jahr","ISBN"],#Optionen für die erste Lücke
+        1:["Buchtitel","Jahr","Ort"],#Optionen für die erste Lücke
         2:["Zeitschrift","Buch","Online-Artikel","Interview"],#Zweite Lücke
         3:["Schwill","Schubert","Göthe","Schiller"],#Dritte Lücke
-        4:["Spektrum","Cornelsen","Springer, Akademischer Verlag, Springer"],#Vierte Lücke
+        4:["Spektrum","Cornelsen","Springer, Akademischer Verlag","Springer"],#Vierte Lücke
         5:["2001","2010","1996","2011","2021"]#Fünfte und Sechste Lücke
     }
 
@@ -47,9 +56,9 @@ if pg == getPages()[i]:
         6:"UND Titel ÄHNLICH "
     }
 
-    st.session_state.solutions = []
+    st.session_state.solutions = [None,None,None,None,None,None,None]
 
-    with st.container(border=True):
+    with st.container(key="Station1",border=True):
         for i in range(6):
             if i < 4:
                 col1,col2 = st.columns([1,2],vertical_alignment="bottom")
@@ -62,11 +71,11 @@ if pg == getPages()[i]:
                 with col1:
                     st.markdown("UND ( Jahr =")
                 with col2:
-                    st.selectbox(label="Jahr1",options=selections[i+1],label_visibility="hidden",index=None,placeholder="Auswählen")
+                    st.selectbox(label="Jahr1",options=selections[i+1],label_visibility="hidden",index=None,placeholder="Auswählen",key="Selectbox_4")
                 with col3:
-                    st.markdown("ODER",text_alignment="center")
+                    st.markdown("ODER Jahr =",text_alignment="center")
                 with col4:
-                    st.selectbox(label="Jahr2",options=selections[i+1],label_visibility="hidden",index=None,placeholder="Auswählen")
+                    st.selectbox(label="Jahr2",options=selections[i+1],label_visibility="hidden",index=None,placeholder="Auswählen",key="Selectbox_5")
                 with col5:
                     st.markdown(")")
             else:
@@ -74,11 +83,38 @@ if pg == getPages()[i]:
                 with col1:
                     st.markdown(texts[i+1],text_alignment="right")
                 with col2:
-                    st.text_input(label=texts[i+1],label_visibility="hidden",placeholder="Schreiben")
+                    st.text_input(label=texts[i+1],label_visibility="hidden",placeholder="Schreiben",key="Textbox_1")
 
+        if "station1_completed" not in st.session_state:
+            st.session_state.station1_completed = False
+
+        if not st.session_state.station1_completed:
+
+            if st.button("Prüfen"):
+                if checksolutions():
+                    st.session_state.station1_completed = True
+                    
+                    st.rerun()
+                else:
+                    st.warning("Nein unter diesem Eintrag habe ich es nicht gefunden. Hast du alles richtig eingegeben?")
+
+            st.stop()
+    st.success("Ja ich habe es gefunden. Schnell gehe dort hin und gib mir die ISBN durch!")
+    #Hier der Link
+    st.link_button(label="Zeige mir, wo es  liegt.",url='https://uni-potsdam.mapongo.de/viewer?p=1&b=1&f=2&l=47&lang=de&s=SR%20910%20SCHUB&c2=2000')
+    ISBN = st.text_input(label="ISBN")
+    if ISBN != "9783827426529": 
+        st.error("Das ist nicht die richte Nummer")
+        st.rerun()
+    else:
+        st.success("Ja perfekt!")
+
+    st.write("Wir müssen weiter. Ich habe neue Informationen zu dem verlorenen Agenten. Klicke unten auf Weiter um fortzufahren.")
+        
     st.divider()
 
     #Zurück und Weiterknopf mit Karte
+    i = 2
     col1, col2, col3 = st.columns([1,3,1])
 
     with col1:
