@@ -1,5 +1,4 @@
 import streamlit as st
-from streamlit_dnd import apply_move, dnd
 from pages import getPages 
 
 i = 2
@@ -30,7 +29,9 @@ if pg == getPages()[i]:
 
     st.write("### Wähle die richtigen Informationen aus:")
 
-    def checksolutions():
+
+    def checksolutions() -> bool:
+        "Diese Funktion überprüft die Eingaben in der Form, und überprüft, ob diese richtig sind. ACHTUNG: Bei den Jahreszahlen ist eine Reihenfolge. Von Klein nach Groß"
         return (st.session_state.Selectbox_0 == "Ort"
                  and st.session_state.Selectbox_1 == "Buch" 
                  and st.session_state.Selectbox_2 == "Schwill" 
@@ -39,6 +40,7 @@ if pg == getPages()[i]:
                  and st.session_state.Selectbox_5 == "2011"
                  and st.session_state.Textbox_1 == "Didaktik")
 
+    #Das sind die Auswahlmöglichkeit für die jeweiligen Lücken. Der Key ist die korrospondierende Lücke im Text.
     selections = {
         1:["Buchtitel","Jahr","Ort"],#Optionen für die erste Lücke
         2:["Zeitschrift","Buch","Online-Artikel","Interview"],#Zweite Lücke
@@ -47,6 +49,7 @@ if pg == getPages()[i]:
         5:["2001","2010","1996","2011","2021"]#Fünfte und Sechste Lücke
     }
 
+    #Hier sind die Texte für die Lücken angeben. Diese können nach belieben angepasst werden. Sie symbolisieren eine Datenbankabfrage auf Deutsch. 
     texts = {
         1:"GESUCHTE_INFORMATION",
         2:"VON",
@@ -56,8 +59,8 @@ if pg == getPages()[i]:
         6:"UND Titel ÄHNLICH "
     }
 
-    st.session_state.solutions = [None,None,None,None,None,None,None]
-
+    #Hier wird der Lückentext erstellt. es sind jeweils zwei Spalten. Eine Textspalte mir den Texten aus texts und der anderen für die Auswahlmöglichkeiten aus selections. 
+    #Ausnahmen sind die 5. und 6. Spalte. Die 5. Spalte brauchte mehr Spalten, damit die ODER-Verknüpfung sichtbarer ist. Die 6. Spalte hat eine freie Texteingabe. Kann aber auch abgeändert werden zu einer Selectbox.
     with st.container(key="Station1",border=True):
         for i in range(6):
             if i < 4:
@@ -85,6 +88,7 @@ if pg == getPages()[i]:
                 with col2:
                     st.text_input(label=texts[i+1],label_visibility="hidden",placeholder="Schreiben",key="Textbox_1")
 
+        #Pürfen, ob die ausgewählten Lösungen korrekt sind. Feedback ob erfolgreich und nicht erfolgreich war.
         if "station1_section" not in st.session_state:
             st.session_state.station1_section = False
 
@@ -92,19 +96,24 @@ if pg == getPages()[i]:
 
             if st.button("Prüfen"):
                 if checksolutions():
+                    #Prüfung erfolgreich => Richtige Eingabe
                     st.session_state.station1_section = True
                     
                     st.rerun()
                 else:
+                    #Prüfung nicht erfolgreich => Falsche Eingabe
                     st.warning("Nein unter diesem Eintrag habe ich es nicht gefunden. Hast du alles richtig eingegeben?")
 
             st.stop()
+
+    #Hier geht das Spiel weiter, nachdem man die Auswahl darüber richtig war. 
     st.success("Ja ich habe es gefunden. Schnell gehe dort hin und gib mir die ISBN durch!")
 
-    #Hier der Link
+    #Hier der Link zur Position des Buches. Dort müssen die Studis schnell hin, um das Buch zu finden, damit die ISBN eingegeben werden kann.
     st.link_button(label="Zeige mir, wo es  liegt.",url='https://uni-potsdam.mapongo.de/viewer?p=1&b=1&f=2&l=47&lang=de&s=SR%20910%20SCHUB&c2=2000')
     ISBN = st.text_input(label="ISBN")
 
+    #Prüfen ob die ISBN richtig war. 
     if "station1_completed" not in st.session_state:
         st.session_state.station1_completed = False
 
@@ -118,8 +127,9 @@ if pg == getPages()[i]:
         else:
             st.warning("Nein, diese ISBN habe ich noch nie gesehen.")
             st.stop()
-    st.success("Perfekt!")
 
+    #Hier wird die Story fortgesetzt, nachdem die ISBN richtig eingegeben wurde
+    st.success("Perfekt!")
 
     st.write("Wir müssen weiter. Ich habe neue Informationen zu dem verlorenen Agenten. Klicke unten auf Weiter um fortzufahren.")
         
