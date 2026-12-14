@@ -85,14 +85,14 @@ if pg == getPages()[i]:
                 with col2:
                     st.text_input(label=texts[i+1],label_visibility="hidden",placeholder="Schreiben",key="Textbox_1")
 
-        if "station1_completed" not in st.session_state:
-            st.session_state.station1_completed = False
+        if "station1_section" not in st.session_state:
+            st.session_state.station1_section = False
 
-        if not st.session_state.station1_completed:
+        if not st.session_state.station1_section:
 
             if st.button("Prüfen"):
                 if checksolutions():
-                    st.session_state.station1_completed = True
+                    st.session_state.station1_section = True
                     
                     st.rerun()
                 else:
@@ -100,14 +100,26 @@ if pg == getPages()[i]:
 
             st.stop()
     st.success("Ja ich habe es gefunden. Schnell gehe dort hin und gib mir die ISBN durch!")
+
     #Hier der Link
     st.link_button(label="Zeige mir, wo es  liegt.",url='https://uni-potsdam.mapongo.de/viewer?p=1&b=1&f=2&l=47&lang=de&s=SR%20910%20SCHUB&c2=2000')
     ISBN = st.text_input(label="ISBN")
-    if ISBN != "9783827426529": 
-        st.error("Das ist nicht die richte Nummer")
-        st.rerun()
-    else:
-        st.success("Ja perfekt!")
+
+    if "station1_completed" not in st.session_state:
+        st.session_state.station1_completed = False
+
+    if ISBN == "" and not st.session_state.station1_completed:
+        st.stop()
+    
+    if not st.session_state.station1_completed:
+    
+        if ISBN == "9783827426529":
+            st.session_state.station1_completed = True
+        else:
+            st.warning("Nein, diese ISBN habe ich noch nie gesehen.")
+            st.stop()
+    st.success("Perfekt!")
+
 
     st.write("Wir müssen weiter. Ich habe neue Informationen zu dem verlorenen Agenten. Klicke unten auf Weiter um fortzufahren.")
         
