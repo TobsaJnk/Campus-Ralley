@@ -42,9 +42,58 @@ if pg == getPages()[i]:
 
     #Ab hier beginnt die Station 2
     #Eventuell als Chatbox. 
+    st.write("J4-Ger hat mein automatisches Bewässerungssystem manipuliert! Ich bin Moosgobert und kenne mich eigentlich mit Pflanzen aus. Aber ich weiß nicht mehr, welche Pflanzen automatisch bewässert werden müssen. Könnt ihr mir mit eurem logischen Denken helfen?“")
+    st.space("medium")
+    st.write("### Logik im Gewächshaus.")
+    st.write("In der **formalen Logik** ist eine Aussage ein Satz, der entweder **WAHR** oder **FALSCH** ist. Aus gegebenen Aussagen lassen sich weitere Aussagen folgern.")
 
+    with st.expander("Wahre Aussagen",expanded=True):
+        st.write("**Im Gewächshaus gelten folgende WAHRE Aussagen:**")
+        st.write("* Alle Farne benötigen viel Wasser.")
+        st.write("* Alle Blumen, die rot Blühen, benötigen viel Wasser.")
+        st.write("* Alle Pflanzen, die viel Wasser benötigen, werden vom automatischen Bewässerungssystem versorgt.")
 
+    st.space("small")
+    st.write("Nun entschiede anhand deines Wissens über das Bewässerungssystems, was die wahren Aussagen sind.")
 
+    texts = {
+        1:"Alle Pflanzen, die automatisch bewässert werden, sind Farne oder Blumen.",
+        2:"Der Farn in Pflanzbereich B wird automatisch bewässert.",
+        3:"Alle rot blühenden Blumen, werden automatisch bewässert.",
+        4:"Alle Pflanzen, die viel Wasser benötigen sind Farne.",
+    }
+
+    for j in range(4):
+        col1, col2 = st.columns([1,3])
+        with col1:
+            st.checkbox(label="",key=f"Checkbox_{j}")
+        with col2:
+            st.write(texts[j+1])
+
+    #Unbedingt die Aufgabe korrekt machen!!!
+    def check() -> bool:
+        "Hier werden die Checkboxen aus der Aufgabe überprüft."
+        return (
+            st.session_state.Checkbox_0 == False
+            and st.session_state.Checkbox_1 == True
+            and st.session_state.Checkbox_2 == True
+            and st.session_state.Checkbox_3 == False
+            )
+
+    #Hier findet die Überprüfung statt.
+    if "Station2_completed" not in st.session_state:
+        st.session_state.Station2_completed = False
+
+    if not st.session_state.Station2_completed:
+        if st.button("Prüfen"):
+            if check():
+                st.session_state.Station2_completed = True
+                st.rerun()
+            else:
+                st.warning("Lies dir die Aussagen nochmal genau durch.")
+                st.stop()
+
+    st.success("Ja das hast du sehr gut gemacht!")
 
     st.divider()
 
