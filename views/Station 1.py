@@ -118,7 +118,7 @@ if pg == getPages()[i]:
     st.success("Ja ich habe es gefunden. Schnell gehe dort hin und gib mir die ISBN durch!")
 
     #Hier der Link zur Position des Buches. Dort müssen die Studis schnell hin, um das Buch zu finden, damit die ISBN eingegeben werden kann.
-    st.link_button(label="Zeige mir, wo es  liegt.",url='https://uni-potsdam.mapongo.de/viewer?p=1&b=1&f=2&l=47&lang=de&s=SR%20910%20SCHUB&c2=2000')
+    st.iframe(src='https://uni-potsdam.mapongo.de/viewer?p=1&b=1&f=2&l=47&lang=de&s=SR%20910%20SCHUB&c2=2000',alt="Regal: 2.047 SR 910 SCHUB")
     ISBN = st.text_input(label="ISBN")
 
     #Prüfen ob die ISBN richtig war. 

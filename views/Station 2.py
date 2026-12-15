@@ -21,9 +21,29 @@ if pg == getPages()[i]:
         else:
             st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
 
-    st.write("""
-    Wir haben ein Signal von J4-Ger am Gewächshaus des Campus Golm empfangen. Begib dich schnell dahin. Nutze die Karte, wenn du nicht weißt, wo du hin musst. 
-    """)
+    #Steuerungswert für die Logik des Introcontainers
+    if "Station2_started" not in st.session_state:
+        st.session_state.Station2_started = False
+
+    #Introcontainer, der sich ausblendet, sobald man angekommen ist und auf den Knopf gedrückt hat.
+    if not st.session_state.Station2_started:
+        with st.container():
+            
+            st.write("""
+            Wir haben ein Signal von J4-Ger am Gewächshaus des Campus Golm empfangen. Begib dich schnell dahin. Nutze die Karte, wenn du nicht weißt, wo du hin musst. 
+            """)
+
+            if st.button("Ich bin dort angekommen",type="primary"):
+                st.session_state.Station2_started = True
+                st.rerun()
+
+            if not st.session_state.Station2_started:
+                st.stop()
+
+    #Ab hier beginnt die Station 2
+    #Eventuell als Chatbox. 
+
+
 
 
     st.divider()
