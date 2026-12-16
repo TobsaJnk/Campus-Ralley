@@ -35,7 +35,54 @@ if pg ==  pages[0]:
 
     """)
 
+    st.write("## Einleitung:")
+    st.write("""Es ist 07:43 Uhr. Euer Smartphone vibriert. Eine Nachricht erscheint:""")
 
+    st.markdown(
+    """
+    <style>
+      .notfall-box {
+        background-color: #fde8e8;
+        border-left: 4px solid #d9383a;
+        border-radius: 6px;
+        padding: 16px 20px;
+        color: #2b2b2b;
+      }
+      .notfall-box p {
+        margin: 0 0 12px 0;
+      }
+      .notfall-box p:last-child {
+        margin-bottom: 0;
+      }
+    </style>
+    """,
+    unsafe_allow_html=True,
+    )
+
+    col1, col2 = st.columns([1,5])
+    with col2:
+
+        st.markdown(
+            """
+            <div style="
+                background-color: #fde8e8;
+                border-left: 4px solid #d9383a;
+                border-radius: 6px;
+                padding: 16px 20px;
+                color: #2b2b2b;
+            ">
+                <p style="margin: 0 0 12px 0; font-weight: bold;">
+                    NOTFALL: CODE GOLM - AGENT VERMISST. SOFORTIGE UNTERSTÜTZUNG ERFORDERLICH!
+                </p>
+                <p style="margin: 0;">
+                    Ein Waschbär-Agent ist verschwunden. Er hatte brisante Informationen über den mysteriösen Bösewicht J4-Ger gesammelt und wurde vermutlich von ihm entführt. Ihr macht euch auf den Weg zum Campus Golm. Am Bahnhof erwartet euch Agent Raco. Er übergibt euch Zugang zur Geheimagenten-App und gibt euch ein kurzes Briefing:
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.space("medium")
 
     st.write("### Lege hier los")
     if st.button(label="Starte das Briefing",use_container_width=True,type="primary"):

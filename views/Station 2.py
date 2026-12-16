@@ -53,7 +53,7 @@ if pg == getPages()[i]:
     #Ab hier beginnt die Station 2
     #Eventuell als Chatbox. 
     with st.container(border=True):
-        chat = st.chat_message("Moosgobert", avatar="🦝",width="content")
+        chat = st.chat_message("Moosgobert", avatar="media/Moosbert.jpeg",width="content")
         chat.write("J4-Ger hat mein automatisches Bewässerungssystem manipuliert!")
         chat.write("Ich bin Moosgobert und kenne mich eigentlich mit Pflanzen aus. Aber ich weiß nicht mehr, welche Pflanzen automatisch bewässert werden müssen.")
         chat.write("Könnt ihr mir mit eurem logischen Denken helfen?")
@@ -62,12 +62,13 @@ if pg == getPages()[i]:
         if not st.session_state.chatawnser:
             if st.button("Ja klar",disabled=st.session_state.chatawnser):
                 st.session_state.chatawnser = True
+                st.rerun()
 
             else:
                 st.stop()
         chat2 = st.chat_message("human",avatar="user",width="content")
         chat2.write("Ja klar")
-        chat3 = st.chat_message("Moosgobert", avatar="🦝",width="content")
+        chat3 = st.chat_message("Moosgobert", avatar="media/Moosbert.jpeg",width="content")
         chat3.write("Perfekt. Dann lass uns loslegen und ich sage dir, was du wissen willst")
     
     st.write("### Logik im Gewächshaus.")
