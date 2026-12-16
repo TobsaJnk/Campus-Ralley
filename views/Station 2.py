@@ -70,8 +70,6 @@ if pg == getPages()[i]:
         chat3 = st.chat_message("Moosgobert", avatar="🦝",width="content")
         chat3.write("Perfekt. Dann lass uns loslegen und ich sage dir, was du wissen willst")
     
-    #st.write("J4-Ger hat mein automatisches Bewässerungssystem manipuliert! Ich bin Moosgobert und kenne mich eigentlich mit Pflanzen aus. Aber ich weiß nicht mehr, welche Pflanzen automatisch bewässert werden müssen. Könnt ihr mir mit eurem logischen Denken helfen?")
-    #st.space("medium")
     st.write("### Logik im Gewächshaus.")
     st.write("In der **formalen Logik** ist eine Aussage ein Satz, der entweder **WAHR** oder **FALSCH** ist. Aus gegebenen Aussagen lassen sich weitere Aussagen folgern.")
 
