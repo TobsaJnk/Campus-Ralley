@@ -1,6 +1,5 @@
 import streamlit as st
 from pages import getPages
-from pathlib import Path
 
 i = 8
 
@@ -34,6 +33,6 @@ if pg == getPages()[i]:
             st.session_state.stage += 1
         st.switch_page(page=getPages()[i+1])
         pg.run()
-        
+
 else:
     pg.run()
