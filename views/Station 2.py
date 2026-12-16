@@ -52,8 +52,26 @@ if pg == getPages()[i]:
 
     #Ab hier beginnt die Station 2
     #Eventuell als Chatbox. 
-    st.write("J4-Ger hat mein automatisches Bewässerungssystem manipuliert! Ich bin Moosgobert und kenne mich eigentlich mit Pflanzen aus. Aber ich weiß nicht mehr, welche Pflanzen automatisch bewässert werden müssen. Könnt ihr mir mit eurem logischen Denken helfen?“")
-    st.space("medium")
+    with st.container(border=True):
+        chat = st.chat_message("Moosgobert", avatar="🦝",width="content")
+        chat.write("J4-Ger hat mein automatisches Bewässerungssystem manipuliert!")
+        chat.write("Ich bin Moosgobert und kenne mich eigentlich mit Pflanzen aus. Aber ich weiß nicht mehr, welche Pflanzen automatisch bewässert werden müssen.")
+        chat.write("Könnt ihr mir mit eurem logischen Denken helfen?")
+        if "chatawnser" not in st.session_state:
+            st.session_state.chatawnser = False
+        if not st.session_state.chatawnser:
+            if st.button("Ja klar",disabled=st.session_state.chatawnser):
+                st.session_state.chatawnser = True
+
+            else:
+                st.stop()
+        chat2 = st.chat_message("human",avatar="user",width="content")
+        chat2.write("Ja klar")
+        chat3 = st.chat_message("Moosgobert", avatar="🦝",width="content")
+        chat3.write("Perfekt. Dann lass uns loslegen und ich sage dir, was du wissen willst")
+    
+    #st.write("J4-Ger hat mein automatisches Bewässerungssystem manipuliert! Ich bin Moosgobert und kenne mich eigentlich mit Pflanzen aus. Aber ich weiß nicht mehr, welche Pflanzen automatisch bewässert werden müssen. Könnt ihr mir mit eurem logischen Denken helfen?")
+    #st.space("medium")
     st.write("### Logik im Gewächshaus.")
     st.write("In der **formalen Logik** ist eine Aussage ein Satz, der entweder **WAHR** oder **FALSCH** ist. Aus gegebenen Aussagen lassen sich weitere Aussagen folgern.")
 
@@ -105,10 +123,12 @@ if pg == getPages()[i]:
 
     st.success("Ja das hast du sehr gut gemacht!")
 
+    st.write("Also nun zu J4-Ger. Nachdem er alles verwüstet hat, ist er gegenüber zur GoFit Sporthalle gegangen. Vielleicht solltest du dort deine Suche fortsetzen.")
+
     st.divider()
 
     with st.container(horizontal_alignment="right"):
-        if st.button("weiter",use_container_width=True):
+        if st.button("weiter",width="stretch",type="primary"):
             if st.session_state.stage == i-1:
                 st.session_state.stage += 1
             st.switch_page(page=getPages()[i+1])
