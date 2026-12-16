@@ -18,11 +18,18 @@ if pg == getPages()[i]:
     st.divider()
 
     #Karte der Stationen (bleibt immer auf dem aktuellsten Stand)
-    with st.expander("Karte", icon=":material/map:",expanded=False):
-        if st.session_state.stage >= 9:
-            st.image(image="media/campus_golm_8.svg")
-        else:
-            st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
+    col1, col2 = st.columns([1,3])
+    with col1:
+        with st.container(horizontal_alignment="left"):
+            if st.button("zurück", width="stretch",icon=":material/arrow_back:"):
+                st.switch_page(getPages()[i-1])
+                pg.run()
+    with col2:
+        with st.expander("Karte", icon=":material/map:",expanded=False):
+            if st.session_state.stage >= 9:
+                st.image(image="media/campus_golm_8.svg")
+            else:
+                st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
 
     #Hier entstehen die Inhalte für die Station 1
     st.image(image="media/UniBibGolm.jpg",use_container_width=True,caption="Bibliothek des Campus Golm")
@@ -39,13 +46,12 @@ if pg == getPages()[i]:
 
 
     def checksolutions() -> bool:
-        "Diese Funktion überprüft die Eingaben in der Form, und überprüft, ob diese richtig sind. ACHTUNG: Bei den Jahreszahlen ist eine Reihenfolge. Von Klein nach Groß"
+        "Diese Funktion überprüft die Eingaben in der Form, und überprüft, ob diese richtig sind."
         return (st.session_state.Selectbox_0 == "Ort"
                  and st.session_state.Selectbox_1 == "Buch" 
                  and st.session_state.Selectbox_2 == "Schwill" 
                  and st.session_state.Selectbox_3 == "Springer, Akademischer Verlag"
-                 and st.session_state.Selectbox_4 == "2010"
-                 and st.session_state.Selectbox_5 == "2011"
+                 and ((st.session_state.Selectbox_4 == "2010" and st.session_state.Selectbox_5 == "2011") or (st.session_state.Selectbox_4 == "2011" and st.session_state.Selectbox_5 == "2010"))
                  and st.session_state.Textbox_1 == "Didaktik")
 
     #Das sind die Auswahlmöglichkeit für die jeweiligen Lücken. Der Key ist die korrospondierende Lücke im Text.
@@ -144,20 +150,11 @@ if pg == getPages()[i]:
     st.divider()
 
     #Zurück und Weiterknopf mit Karte
-    i = 2
-    col1, col2 = st.columns([1,3])
-
-    with col1:
-        with st.container(horizontal_alignment="left"):
-            if st.button("zurück"):
-                st.switch_page(getPages()[i-1])
-                pg.run()
-    with col2:
-        with st.container(horizontal_alignment="right"):
-            if st.button("weiter",use_container_width=True):
-                if st.session_state.stage == i-1:
-                    st.session_state.stage += 1
-                st.switch_page(page=getPages()[i+1])
-                pg.run()
+    i=2
+    if st.button("weiter",type="primary",use_container_width=True):
+        if st.session_state.stage == i-1:
+            st.session_state.stage += 1
+        st.switch_page(page=getPages()[i+1])
+        pg.run()
 else:
     pg.run()

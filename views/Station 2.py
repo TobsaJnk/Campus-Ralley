@@ -15,11 +15,21 @@ if pg == getPages()[i]:
 
     st.divider()
     #Hier ist der Inhalt der zweiten Station
-    with st.expander("Karte", icon=":material/map:",expanded=False):
-        if st.session_state.stage >= 9:
-            st.image(image="media/campus_golm_8.svg")
-        else:
-            st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
+    col1, col2 = st.columns([1,3])
+
+    with col1:
+        with st.container(horizontal_alignment="left"):
+            if st.button("zurück",width="stretch",icon=":material/arrow_back:"):
+                st.switch_page(getPages()[i-1])
+                pg.run()
+    with col2:
+        with st.expander("Karte", icon=":material/map:",expanded=False):
+            if st.session_state.stage >= 9:
+                st.image(image="media/campus_golm_8.svg")
+            else:
+                st.image(image=f"media/campus_golm_{st.session_state.stage}.svg")
+    #Startup Picture
+    st.image(image="media/UniGewächshaus.jpg",caption="Gewächshaus auf dem Campus Golm")
 
     #Steuerungswert für die Logik des Introcontainers
     if "Station2_started" not in st.session_state:
@@ -91,25 +101,17 @@ if pg == getPages()[i]:
                 st.rerun()
             else:
                 st.warning("Lies dir die Aussagen nochmal genau durch.")
-                st.stop()
+        st.stop()
 
     st.success("Ja das hast du sehr gut gemacht!")
 
     st.divider()
 
-    col1, col2 = st.columns([1,3])
-
-    with col1:
-        with st.container(horizontal_alignment="left"):
-            if st.button("zurück"):
-                st.switch_page(getPages()[i-1])
-                pg.run()
-    with col2:
-        with st.container(horizontal_alignment="right"):
-            if st.button("weiter",use_container_width=True):
-                if st.session_state.stage == i-1:
-                    st.session_state.stage += 1
-                st.switch_page(page=getPages()[i+1])
-                pg.run()
+    with st.container(horizontal_alignment="right"):
+        if st.button("weiter",use_container_width=True):
+            if st.session_state.stage == i-1:
+                st.session_state.stage += 1
+            st.switch_page(page=getPages()[i+1])
+            pg.run()
 else:
     pg.run()
